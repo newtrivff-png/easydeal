@@ -1,0 +1,43 @@
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#f1f5f9;
+}
+header{
+  background:#0f172a;
+  color:#fff;
+  padding:15px;
+}
+nav a{
+  color:#fff;
+  margin-right:15px;
+  text-decoration:none;
+}
+.box{
+  background:#fff;
+  margin:20px;
+  padding:20px;
+  border-radius:14px;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+}
+button{
+  background:#22c55e;
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+}
+.card{
+  background:#fff;
+  padding:15px;
+  margin:10px 0;
+  border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+.card img{
+  width:100%;
+  border-radius:10px;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h2>หลังบ้าน EasyDeal</h2>
+<div id="user"></div>
+
+<h3>เพิ่มสินค้า</h3>
+<input id="pn" placeholder="ชื่อสินค้า">
+<input id="pp" type="number" placeholder="ราคา">
+<input id="pi" placeholder="ลิงก์รูป">
+<button onclick="add()">เพิ่มสินค้า</button>
+
+<h3>ออเดอร์</h3>
+<div id="orders"></div>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+auth.onAuthStateChanged(u=>{
+  if(!u) return location.href="login.html";
+  db.ref("admins/"+u.email.replace('.','_'))
+  .once("value",s=>{
+    if(!s.val()){
+      alert("ไม่ใช่ admin");
+      location.href="index.html";
+    }
+    user.innerText="Admin: "+u.email;
+  });
+});
+
+function add(){
+  db.ref("products").push({
+    name:pn.value,
+    price:Number(pp.value),
+    img:pi.value
+  });
+}
+
+db.ref("orders").on("value", s=>{
+  let h="";
+  s.forEach(o=>{
+    const d=o.val();
+    h+=`<div class="card">${d.product} | ${d.price} | ${d.user}</div>`;
+  });
+  orders.innerHTML=h;
+});
+</script>
+
+</body>
+</html>

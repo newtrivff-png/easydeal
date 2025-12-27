@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+  <h2>เข้าสู่ระบบ / สมัคร</h2>
+  <input id="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">เข้าสู่ระบบ</button>
+  <button onclick="register()">สมัครสมาชิก</button>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+function login(){
+  auth.signInWithEmailAndPassword(email.value,pass.value)
+  .then(()=>location.href="index.html")
+  .catch(e=>alert(e.message));
+}
+function register(){
+  auth.createUserWithEmailAndPassword(email.value,pass.value)
+  .then(()=>location.href="index.html")
+  .catch(e=>alert(e.message));
+}
+</script>
+
+</body>
+</html>

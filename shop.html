@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>สินค้า</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>EasyDeal Store</h2>
+  <nav>
+    <a href="index.html">หน้าแรก</a>
+    <a href="login.html">เข้าสู่ระบบ</a>
+  </nav>
+</header>
+
+<div class="box">
+  <h2>สินค้า</h2>
+  <div id="shop"></div>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+db.ref("products").on("value", s=>{
+  let html="";
+  s.forEach(c=>{
+    const p=c.val();
+    html+=`
+      <div class="card">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <p>${p.price} บาท</p>
+        <button onclick="order('${p.name}',${p.price})">
+          สั่งซื้อ
+        </button>
+      </div>
+    `;
+  });
+  shop.innerHTML=html;
+});
+
+function order(name,price){
+  auth.onAuthStateChanged(u=>{
+    if(!u) return alert("กรุณาเข้าสู่ระบบก่อน");
+    db.ref("orders").push({
+      product:name,
+      price:price,
+      user:u.email,
+      time:Date.now()
+    });
+    alert("สั่งซื้อเรียบร้อย");
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EasyDeal Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>EasyDeal Store</h2>
+  <nav>
+    <a href="index.html">หน้าแรก</a>
+    <a href="shop.html">สินค้า</a>
+    <a href="login.html">เข้าสู่ระบบ</a>
+  </nav>
+</header>
+
+<div class="box">
+  <h2>ร้านออนไลน์ที่เชื่อถือได้</h2>
+  <p>กดสั่งง่าย ร้านเห็นออเดอร์ทันที</p>
+</div>
+
+<div class="box">
+  👥 ผู้เข้าชมสะสม: <span id="count">0</span>
+</div>
+
+<script src="firebase.js"></script>
+<script>
+const ref = db.ref("visitors");
+ref.transaction(n => (n || 0) + 1);
+ref.on("value", s => count.innerText = s.val());
+</script>
+
+</body>
+</html>
